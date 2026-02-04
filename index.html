@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Startup Master: The 200M Challenge - Game mô phỏng kinh doanh startup giáo dục">
+    <title>Startup Master: The 200M Challenge</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/capital-selection.css">
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="screen active">
+        <div class="loading-content">
+            <div class="logo-container">
+                <h1 class="game-logo">
+                    <span class="logo-icon">🚀</span>
+                    <span class="logo-text">Startup Master</span>
+                </h1>
+                <p class="game-subtitle">The 200M Challenge</p>
+            </div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <p class="loading-text">Đang tải game...</p>
+        </div>
+    </div>
+
+    <!-- Welcome Screen -->
+    <div id="welcome-screen" class="screen">
+        <div class="welcome-content">
+            <div class="hero-section">
+                <h1 class="hero-title">
+                    <span class="hero-icon">🚀</span>
+                    Startup Master
+                </h1>
+                <p class="hero-subtitle">The 200M Challenge</p>
+                <p class="hero-description">
+                    Bạn có 200 triệu đồng vốn. Liệu bạn có thể biến nó thành một startup thành công trong 12 tháng?
+                </p>
+            </div>
+
+            <div class="game-info">
+                <div class="info-card">
+                    <div class="info-icon">⏱️</div>
+                    <div class="info-text">
+                        <h3>Thời lượng</h3>
+                        <p>12 tháng (10-20 phút)</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">🎯</div>
+                    <div class="info-text">
+                        <h3>Mục tiêu</h3>
+                        <p>Quản trị dòng tiền & Break-even</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">🏢</div>
+                    <div class="info-text">
+                        <h3>Mô hình</h3>
+                        <p>4 loại hình kinh doanh</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary btn-large" onclick="showModelSelection()">
+                Bắt đầu chơi
+                <span class="btn-arrow">→</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Model Selection Screen -->
+    <div id="model-selection-screen" class="screen">
+        <div class="screen-header">
+            <h2 class="screen-title">Chọn Mô hình Kinh doanh</h2>
+            <p class="screen-subtitle">Mỗi mô hình có đặc thù và thách thức riêng. Bạn có 200 triệu để bắt đầu.</p>
+        </div>
+
+        <div class="models-grid">
+            <!-- Cafe Thiền -->
+            <div class="model-card" data-model="cafe-thien" onclick="selectModel('cafe-thien')">
+                <div class="model-icon">☕</div>
+                <h3 class="model-name">Cafe Thiền</h3>
+                <p class="model-tagline">Không gian yên tĩnh, trải nghiệm tâm linh</p>
+
+                <div class="model-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Vốn đầu tư</span>
+                        <span class="stat-value">200 triệu</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Tài sản cố định</span>
+                        <span class="stat-value">Cao</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Biên lợi nhuận</span>
+                        <span class="stat-value">Tốt</span>
+                    </div>
+                </div>
+
+                <div class="model-focus">
+                    <span class="focus-label">Trọng tâm:</span>
+                    <span class="focus-value">Retention Rate</span>
+                </div>
+
+                <div class="model-difficulty">
+                    <span class="difficulty-label">Độ khó:</span>
+                    <div class="difficulty-bars">
+                        <span class="bar active"></span>
+                        <span class="bar active"></span>
+                        <span class="bar"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Workshop Nước hoa -->
+            <div class="model-card" data-model="workshop-nuoc-hoa" onclick="selectModel('workshop-nuoc-hoa')">
+                <div class="model-icon">🌸</div>
+                <h3 class="model-name">Workshop Nước hoa</h3>
+                <p class="model-tagline">Trải nghiệm DIY, marketing sáng tạo</p>
+
+                <div class="model-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Vốn đầu tư</span>
+                        <span class="stat-value">200 triệu</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Chi phí biến đổi</span>
+                        <span class="stat-value">Cao</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Vốn lưu động</span>
+                        <span class="stat-value">Dồi dào</span>
+                    </div>
+                </div>
+
+                <div class="model-focus">
+                    <span class="focus-label">Trọng tâm:</span>
+                    <span class="focus-value">CAC (Chi phí tìm khách)</span>
+                </div>
+
+                <div class="model-difficulty">
+                    <span class="difficulty-label">Độ khó:</span>
+                    <div class="difficulty-bars">
+                        <span class="bar active"></span>
+                        <span class="bar active"></span>
+                        <span class="bar active"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- App Chăn nuôi -->
+            <div class="model-card" data-model="app-chan-nuoi" onclick="selectModel('app-chan-nuoi')">
+                <div class="model-icon">📱</div>
+                <h3 class="model-name">App Chăn nuôi</h3>
+                <p class="model-tagline">Công nghệ số hóa nông nghiệp</p>
+
+                <div class="model-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Vốn đầu tư</span>
+                        <span class="stat-value">200 triệu</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Chi phí R&D</span>
+                        <span class="stat-value">Lớn</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Doanh thu</span>
+                        <span class="stat-value">Tích lũy</span>
+                    </div>
+                </div>
+
+                <div class="model-focus">
+                    <span class="focus-label">Trọng tâm:</span>
+                    <span class="focus-value">User Base Growth</span>
+                </div>
+
+                <div class="model-difficulty">
+                    <span class="difficulty-label">Độ khó:</span>
+                    <div class="difficulty-bars">
+                        <span class="bar active"></span>
+                        <span class="bar active"></span>
+                        <span class="bar active"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sản xuất Cafe gói -->
+            <div class="model-card" data-model="san-xuat-cafe" onclick="selectModel('san-xuat-cafe')">
+                <div class="model-icon">📦</div>
+                <h3 class="model-name">Sản xuất Cafe gói</h3>
+                <p class="model-tagline">Sản xuất quy mô, phân phối rộng</p>
+
+                <div class="model-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Vốn đầu tư</span>
+                        <span class="stat-value">200 triệu</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Hàng tồn kho</span>
+                        <span class="stat-value">Áp lực cao</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Công nợ</span>
+                        <span class="stat-value">Đại lý</span>
+                    </div>
+                </div>
+
+                <div class="model-focus">
+                    <span class="focus-label">Trọng tâm:</span>
+                    <span class="focus-value">Supply Chain</span>
+                </div>
+
+                <div class="model-difficulty">
+                    <span class="difficulty-label">Độ khó:</span>
+                    <div class="difficulty-bars">
+                        <span class="bar active"></span>
+                        <span class="bar active"></span>
+                        <span class="bar"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <div class="company-info">
+                <h2 class="company-name" id="company-name">Startup của bạn</h2>
+                <p class="current-month">Tháng <span id="current-month">1</span>/12</p>
+            </div>
+
+            <div class="quick-stats">
+                <div class="quick-stat">
+                    <span class="stat-icon">💰</span>
+                    <div class="stat-content">
+                        <span class="stat-label">Tiền mặt</span>
+                        <span class="stat-value" id="quick-cash">200,000,000 ₫</span>
+                    </div>
+                </div>
+                <div class="quick-stat">
+                    <span class="stat-icon">📊</span>
+                    <div class="stat-content">
+                        <span class="stat-label">Doanh thu tháng</span>
+                        <span class="stat-value" id="quick-revenue">0 ₫</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Health Bars -->
+        <div class="health-bars">
+            <div class="health-bar-item">
+                <div class="health-bar-header">
+                    <span class="health-bar-label">💰 Tiền mặt (Cash)</span>
+                    <span class="health-bar-value" id="cash-value">200,000,000 ₫</span>
+                </div>
+                <div class="health-bar-container">
+                    <div class="health-bar-fill" id="cash-bar" style="width: 100%"></div>
+                </div>
+            </div>
+
+            <div class="health-bar-item">
+                <div class="health-bar-header">
+                    <span class="health-bar-label">⭐ Thương hiệu (Brand)</span>
+                    <span class="health-bar-value" id="brand-value">50/100</span>
+                </div>
+                <div class="health-bar-container">
+                    <div class="health-bar-fill brand" id="brand-bar" style="width: 50%"></div>
+                </div>
+            </div>
+
+            <div class="health-bar-item">
+                <div class="health-bar-header">
+                    <span class="health-bar-label">⚙️ Vận hành (Operations)</span>
+                    <span class="health-bar-value" id="ops-value">50/100</span>
+                </div>
+                <div class="health-bar-container">
+                    <div class="health-bar-fill ops" id="ops-bar" style="width: 50%"></div>
+                </div>
+            </div>
+
+            <div class="health-bar-item">
+                <div class="health-bar-header">
+                    <span class="health-bar-label">🛫 Runway</span>
+                    <span class="health-bar-value" id="runway-value">12 tháng</span>
+                </div>
+                <div class="health-bar-container">
+                    <div class="health-bar-fill runway" id="runway-bar" style="width: 100%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="game-content">
+            <!-- Budget Allocation Panel -->
+            <div class="panel budget-panel">
+                <h3 class="panel-title">📊 Phân bổ Ngân sách Tháng này</h3>
+
+                <div class="budget-item">
+                    <label for="marketing-budget">💰 Marketing</label>
+                    <input type="range" id="marketing-budget" min="0" max="50000000" step="1000000" value="10000000">
+                    <span class="budget-value" id="marketing-value">10,000,000 ₫</span>
+                </div>
+
+                <div class="budget-item">
+                    <label for="hr-budget">👥 Nhân sự</label>
+                    <input type="range" id="hr-budget" min="0" max="50000000" step="1000000" value="15000000">
+                    <span class="budget-value" id="hr-value">15,000,000 ₫</span>
+                </div>
+
+                <div class="budget-item">
+                    <label for="rd-budget">🔬 R&D</label>
+                    <input type="range" id="rd-budget" min="0" max="50000000" step="1000000" value="5000000">
+                    <span class="budget-value" id="rd-value">5,000,000 ₫</span>
+                </div>
+
+                <div class="budget-summary">
+                    <div class="summary-row">
+                        <span>Tổng chi phí:</span>
+                        <span id="total-budget">30,000,000 ₫</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Còn lại:</span>
+                        <span id="remaining-budget">170,000,000 ₫</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="confirmBudget()">
+                    Xác nhận Ngân sách
+                </button>
+            </div>
+
+            <!-- Financial Summary Panel -->
+            <div class="panel financial-panel">
+                <h3 class="panel-title">💼 Tóm tắt Tài chính</h3>
+
+                <div class="financial-grid">
+                    <div class="financial-item">
+                        <span class="financial-label">Khách hàng</span>
+                        <span class="financial-value" id="customers">0</span>
+                    </div>
+                    <div class="financial-item">
+                        <span class="financial-label">Giá bán TB</span>
+                        <span class="financial-value" id="avg-price">0 ₫</span>
+                    </div>
+                    <div class="financial-item">
+                        <span class="financial-label">Doanh thu</span>
+                        <span class="financial-value positive" id="revenue">0 ₫</span>
+                    </div>
+                    <div class="financial-item">
+                        <span class="financial-label">Chi phí cố định</span>
+                        <span class="financial-value negative" id="fixed-cost">0 ₫</span>
+                    </div>
+                    <div class="financial-item">
+                        <span class="financial-label">Chi phí biến đổi</span>
+                        <span class="financial-value negative" id="variable-cost">0 ₫</span>
+                    </div>
+                    <div class="financial-item">
+                        <span class="financial-label">Lợi nhuận</span>
+                        <span class="financial-value" id="profit">0 ₫</span>
+                    </div>
+                </div>
+
+                <div class="model-specific-metrics" id="model-metrics">
+                    <!-- Model-specific metrics will be inserted here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Button -->
+        <div class="game-actions">
+            <button class="btn btn-success btn-large" id="next-turn-btn" onclick="nextTurn()">
+                Kết thúc tháng này →
+            </button>
+        </div>
+    </div>
+
+    <!-- Event Modal -->
+    <div id="event-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="event-title">Sự kiện</h3>
+                <span class="event-month">Tháng <span id="event-month">1</span></span>
+            </div>
+
+            <div class="modal-body">
+                <p class="event-description" id="event-description"></p>
+
+                <div class="event-choices">
+                    <div class="choice-card" id="choice-a" onclick="makeChoice('A')">
+                        <div class="choice-label">Lựa chọn A</div>
+                        <p class="choice-text" id="choice-a-text"></p>
+                        <div class="choice-effects" id="choice-a-effects"></div>
+                    </div>
+
+                    <div class="choice-card" id="choice-b" onclick="makeChoice('B')">
+                        <div class="choice-label">Lựa chọn B</div>
+                        <p class="choice-text" id="choice-b-text"></p>
+                        <div class="choice-effects" id="choice-b-effects"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CAPEX Modal (NEW) -->
+    <div id="capex-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">💰 Chọn Mức Vốn & Đầu Tư Ban Đầu</h3>
+            </div>
+
+            <div class="modal-body">
+                <p class="event-description">
+                    Chọn mức vốn bạn muốn bắt đầu. Mức vốn càng cao, game càng dễ.
+                </p>
+
+                <!-- Capital Level Selection -->
+                <div class="capital-selection" id="capital-selection">
+                    <div class="capital-option" data-level="hard" onclick="selectCapitalLevel('hard')">
+                        <div class="capital-difficulty">🔥🔥🔥</div>
+                        <div class="capital-name">Khó (Thực tế)</div>
+                        <div class="capital-amount">200 triệu ₫</div>
+                        <div class="capital-desc">Giống startup thực tế</div>
+                    </div>
+
+                    <div class="capital-option selected" data-level="normal" onclick="selectCapitalLevel('normal')">
+                        <div class="capital-difficulty">🔥🔥</div>
+                        <div class="capital-name">Trung bình</div>
+                        <div class="capital-amount">300 triệu ₫</div>
+                        <div class="capital-desc">Cơ hội tốt hơn</div>
+                    </div>
+
+                    <div class="capital-option" data-level="easy" onclick="selectCapitalLevel('easy')">
+                        <div class="capital-difficulty">🔥</div>
+                        <div class="capital-name">Dễ</div>
+                        <div class="capital-amount">500 triệu ₫</div>
+                        <div class="capital-desc">Dễ thở hơn nhiều</div>
+                    </div>
+
+                    <div class="capital-option" data-level="rich" onclick="selectCapitalLevel('rich')">
+                        <div class="capital-difficulty">✨</div>
+                        <div class="capital-name">Giàu có</div>
+                        <div class="capital-amount">1 tỷ ₫</div>
+                        <div class="capital-desc">Gần như không thua</div>
+                    </div>
+                </div>
+
+                <div class="capex-divider"></div>
+
+                <h4 class="capex-subtitle">Chi phí Đầu tư Ban đầu (CAPEX)</h4>
+
+                <div class="capex-breakdown" id="capex-breakdown">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+
+                <div class="capex-summary">
+                    <div class="summary-row">
+                        <span>💵 Vốn ban đầu:</span>
+                        <span id="capex-initial">200,000,000 ₫</span>
+                    </div>
+                    <div class="summary-row negative">
+                        <span>➖ Tổng CAPEX:</span>
+                        <span id="capex-total">-110,000,000 ₫</span>
+                    </div>
+                    <div class="summary-row highlight">
+                        <span>💰 Tiền mặt còn lại:</span>
+                        <span id="capex-remaining">90,000,000 ₫</span>
+                    </div>
+                </div>
+
+                <div class="capex-warning">
+                    ⚠️ <strong>Cảnh báo:</strong> Với burn rate hiện tại, bạn chỉ có <span id="capex-runway">2-3
+                        tháng</span> để đạt break-even!
+                </div>
+
+                <button class="btn btn-primary btn-large" onclick="confirmCapexAndStart()">
+                    Xác nhận & Bắt đầu →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="gameover-modal" class="modal">
+        <div class="modal-content result-modal">
+            <div class="result-header" id="result-header">
+                <div class="result-icon" id="result-icon">💔</div>
+                <h2 class="result-title" id="result-title">Phá sản!</h2>
+                <p class="result-subtitle" id="result-subtitle"></p>
+            </div>
+
+            <div class="result-body">
+                <h3>📊 Startup Health Check</h3>
+
+                <div class="result-stats">
+                    <div class="result-stat">
+                        <span class="result-stat-label">Số tháng sống sót</span>
+                        <span class="result-stat-value" id="months-survived">0</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="result-stat-label">Burn Rate TB</span>
+                        <span class="result-stat-value" id="avg-burn-rate">0 ₫/tháng</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="result-stat-label">ROI</span>
+                        <span class="result-stat-value" id="roi">0%</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="result-stat-label">Tổng doanh thu</span>
+                        <span class="result-stat-value" id="total-revenue">0 ₫</span>
+                    </div>
+                </div>
+
+                <div class="achievements" id="achievements">
+                    <!-- Achievements will be inserted here -->
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <button class="btn btn-secondary" onclick="location.reload()">
+                    Chơi lại
+                </button>
+                <button class="btn btn-primary" onclick="showModelSelection()">
+                    Thử mô hình khác
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/financial.js"></script>
+    <script src="js/events.js"></script>
+    <script src="js/capital.js"></script>
+    <script src="js/models/cafe-thien.js"></script>
+    <script src="js/models/workshop-nuoc-hoa.js"></script>
+    <script src="js/models/app-chan-nuoi.js"></script>
+    <script src="js/models/san-xuat-cafe.js"></script>
+    <script src="js/game-engine.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
